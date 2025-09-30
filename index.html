@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол Апп</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            position: relative;
+            backdrop-filter: blur(20px);
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.7;
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+
+        .app-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            backdrop-filter: blur(10px);
+            font-size: 18px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            gap: 25px;
+        }
+
+        .header-btn {
+            padding: 18px 30px;
+            border: none;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+        }
+
+        .header-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .menu-btn {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.25);
+            border: none;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+        }
+
+        /* Title */
+        .title {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .title h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .title p {
+            font-size: 24px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Menu Grid - Responsive */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .menu-item {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-item .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        /* Bottom Navigation - Fixed */
+        .bottom-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(25px);
+            padding: 20px 40px;
+            border-radius: 35px;
+            display: flex;
+            gap: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.15);
+        }
+
+        /* Overlay for all popups */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Settings Menu from Menu */
+        .settings-menu {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 30px;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .settings-menu.open {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .settings-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .settings-header h2 {
+            font-size: 24px;
+            color: #374151;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .close-settings {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            color: #6b7280;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-settings:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Menu Options */
+        .menu-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-option {
+            width: 100%;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.05);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 500;
+            color: #374151;
+            transition: all 0.3s ease;
+        }
+
+        .menu-option:hover {
+            background: rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .menu-option .icon {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Sub Menus */
+        .sub-menu {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 450px;
+            max-height: 80vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            padding: 30px;
+            opacity: 0;
+            visibility: hidden;
+            overflow-y: auto;
+        }
+
+        .sub-menu.open {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sub-menu-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-menu {
+            width: 35px;
+            height: 35px;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #374151;
+        }
+
+        .sub-menu-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .upload-area {
+            padding: 25px;
+            border: 2px dashed #d1d5db;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.02);
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .upload-text {
+            color: #6b7280;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active {
+            border-color: #374151;
+            transform: scale(1.05);
+        }
+
+        .color-option.green { background: linear-gradient(135deg, #10b981, #34d399); }
+        .color-option.blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+        .color-option.purple { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .color-option.pink { background: linear-gradient(135deg, #ec4899, #f472b6); }
+        .color-option.orange { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+
+        /* Chat Selection from Bottom */
+        .chat-selection {
+            position: fixed;
+            bottom: -100vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border-radius: 25px 25px 0 0;
+            box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            z-index: 1000;
+            padding: 30px;
+        }
+
+        .chat-selection.open {
+            bottom: 0;
+        }
+
+        .chat-selection-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .drag-handle {
+            width: 40px;
+            height: 4px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 2px;
+            margin: 0 auto 20px;
+        }
+
+        .chat-selection h3 {
+            font-size: 20px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-option {
+            width: 100%;
+            padding: 20px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-option.primary {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 2px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .chat-option.game {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            border: 2px solid transparent;
+        }
+
+        .chat-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Chat Screen */
+        .chat-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            z-index: 2000;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-screen.open {
+            transform: translateY(0);
+        }
+
+        .chat-header {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            padding: 40px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .chat-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 40px 50px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .message {
+            padding: 20px 30px;
+            border-radius: 30px;
+            max-width: 60%;
+            font-size: 18px;
+            line-height: 1.5;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .message.sent {
+            background: rgba(255, 255, 255, 0.3);
+            margin-left: auto;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .message.received {
+            background: rgba(255, 255, 255, 0.9);
+            color: #374151;
+        }
+
+        .message img {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 20px;
+            margin-top: 15px;
+            display: block;
+        }
+
+        .chat-input-area {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .message-input {
+            flex-grow: 1;
+            padding: 20px 30px;
+            border: none;
+            border-radius: 35px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            outline: none;
+            color: white;
+            font-size: 18px;
+        }
+
+        .message-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .input-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .image-btn, .send-btn {
+            width: 70px;
+            height: 70px;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-btn {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .send-btn {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .image-btn:hover, .send-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        #imageUpload {
+            display: none;
+        }
+
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 20px;
+            margin: 15px auto;
+            cursor: pointer;
+            display: block;
+        }
+
+        #imagePreview {
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header-actions {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .header-btn {
+                justify-content: center;
+            }
+            
+            .title h1 {
+                font-size: 32px;
+            }
+            
+            .title p {
+                font-size: 18px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .bottom-nav {
+                bottom: 20px;
+                padding: 15px 25px;
+                gap: 20px;
+            }
+            
+            .nav-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="background-overlay" id="backgroundOverlay"></div>
+        
+        <div class="app-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo" id="logoDisplay">ЛОГО</div>
+                
+                <div class="header-actions">
+                    <button class="header-btn" onclick="openChatSelection()">
+                        <span>💬</span>
+                        <span>Чат</span>
+                    </button>
+                </div>
+                
+                <button class="menu-btn" onclick="openSettings()">☰</button>
+            </div>
+
+            <!-- Title -->
+            <div class="title">
+                <h1>МОНГОЛ АПП</h1>
+                <p>18 цэстэй • 2 чат • Зураг илгээх</p>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid">
+                <button class="menu-item"><div class="icon">📷</div><div>Камер</div></button>
+                <button class="menu-item"><div class="icon">🎵</div><div>Хөгжим</div></button>
+                <button class="menu-item"><div class="icon">📚</div><div>Ном</div></button>
+                <button class="menu-item"><div class="icon">☕</div><div>Кафе</div></button>
+                <button class="menu-item"><div class="icon">🎮</div><div>Тоглоом</div></button>
+                <button class="menu-item"><div class="icon">📍</div><div>Газрын зураг</div></button>
+                <button class="menu-item"><div class="icon">🛍️</div><div>Дэлгүүр</div></button>
+                <button class="menu-item"><div class="icon">🚗</div><div>Тээвэр</div></button>
+                <button class="menu-item"><div class="icon">✈️</div><div>Аялал</div></button>
+                <button class="menu-item"><div class="icon">📞</div><div>Утас</div></button>
+                <button class="menu-item"><div class="icon">📧</div><div>И-мэйл</div></button>
+                <button class="menu-item"><div class="icon">📅</div><div>Календар</div></button>
+                <button class="menu-item"><div class="icon">⏰</div><div>Цаг</div></button>
+                <button class="menu-item"><div class="icon">⭐</div><div>Од</div></button>
+                <button class="menu-item"><div class="icon">❤️</div><div>Дуртай</div></button>
+                <button class="menu-item"><div class="icon">⚙️</div><div>Тохиргоо</div></button>
+                <button class="menu-item"><div class="icon">👤</div><div>Профайл</div></button>
+                <button class="menu-item"><div class="icon">📊</div><div>Бусад</div></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-btn">🏠</button>
+        <button class="nav-btn">🔍</button>
+        <button class="nav-btn" onclick="openChatSelection()">💬</button>
+        <button class="nav-btn">👤</button>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- Settings Menu -->
+    <div class="settings-menu" id="settingsMenu">
+        <button class="close-settings" onclick="closeAll()">✕</button>
+        <div class="settings-header">
+            <h2>Тохиргоо</h2>
+        </div>
+        
+        <div class="menu-options">
+            <button class="menu-option" onclick="openSubMenu('background')">
+                <span class="icon">🖼️</span>
+                <span>Арын зураг</span>
+            </button>
+            <button class="menu-option" onclick="openSubMenu('colors')">
+                <span class="icon">🎨</span>
+                <span>Өнгө солих</span>
+            </button>
+            <button class="menu-option" onclick="openSubMenu('logo')">
+                <span class="icon">📷</span>
+                <span>Лого</span>
+            </button>
+            <button class="menu-option">
+                <span class="icon">👤</span>
+                <span>Бүртгэл танилцуулга</span>
+            </button>
+            <button class="menu-option">
+                <span class="icon">⚙️</span>
+                <span>Үйлчилгээ тохиргоо</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sub Menus -->
+    <div class="sub-menu" id="backgroundMenu">
+        <div class="sub-menu-header">
+            <button class="back-to-menu" onclick="backToSettings()">←</button>
+            <h3 class="sub-menu-title">Арын зураг</h3>
+        </div>
+        <div class="upload-area" onclick="document.getElementById('bgUpload').click()">
+            <div class="upload-text">📷 Зураг сонгох</div>
+            <input type="file" id="bgUpload" accept="image/*" onchange="changeBackground(this)">
+        </div>
+    </div>
+
+    <div class="sub-menu" id="colorsMenu">
+        <div class="sub-menu-header">
+            <button class="back-to-menu" onclick="backToSettings()">←</button>
+            <h3 class="sub-menu-title">Өнгө солих</h3>
+        </div>
+        <div class="color-grid">
+            <button class="color-option green active" onclick="changeColor('green', this)"></button>
+            <button class="color-option blue" onclick="changeColor('blue', this)"></button>
+            <button class="color-option purple" onclick="changeColor('purple', this)"></button>
+            <button class="color-option pink" onclick="changeColor('pink', this)"></button>
+            <button class="color-option orange" onclick="changeColor('orange', this)"></button>
+        </div>
+    </div>
+
+    <div class="sub-menu" id="logoMenu">
+        <div class="sub-menu-header">
+            <button class="back-to-menu" onclick="backToSettings()">←</button>
+            <h3 class="sub-menu-title">Лого</h3>
+        </div>
+        <div class="upload-area" onclick="document.getElementById('logoUpload').click()">
+            <div class="upload-text">🖼️ Лого сонгох</div>
+            <input type="file" id="logoUpload" accept="image/*" onchange="changeLogo(this)">
+        </div>
+    </div>
+
+    <!-- Chat Selection -->
+    <div class="chat-selection" id="chatSelection">
+        <div class="chat-selection-header">
+            <div class="drag-handle"></div>
+            <h3>Чат сонгох</h3>
+        </div>
+        
+        <div class="chat-options">
+            <button class="chat-option primary" onclick="openChat('regular')">
+                <span>💬</span>
+                <span>Миний чат</span>
+            </button>
+            <button class="chat-option game" onclick="openChat('game')">
+                <span>🎮</span>
+                <span>Ойунсана чат</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div class="chat-screen" id="chatScreen">
+        <div class="chat-header">
+            <button class="back-btn" onclick="closeChat()">←</button>
+            <h2 class="chat-title" id="chatTitle">Миний чат</h2>
+            <div style="width: 70px;"></div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message received">Сайн байна уу!</div>
+            <div class="message sent">Сайн байна, та яаж байна?</div>
+        </div>
+        
+        <div class="chat-input-area">
+            <div class="input-row">
+                <input type="text" class="message-input" placeholder="Мессеж бичнэ үү..." id="messageInput">
+                <div class="input-buttons">
+                    <button class="image-btn" onclick="document.getElementById('imageUpload').click()">📷</button>
+                    <button class="send-btn" onclick="sendMessage()">→</button>
+                </div>
+            </div>
+            <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(this)">
+            <div id="imagePreview"></div>
+        </div>
+    </div>
+
+    <script>
+        const colorThemes = {
+            green: 'linear-gradient(135deg, #10b981, #3b82f6)',
+            blue: 'linear-gradient(135deg, #3b82f6, #60a5fa)',
+            purple: 'linear-gradient(135deg, #8b5cf6, #a78bfa)',
+            pink: 'linear-gradient(135deg, #ec4899, #f472b6)',
+            orange: 'linear-gradient(135deg, #f59e0b, #fbbf24)'
+        };
+
+        let selectedImage = null;
+
+        // Settings Menu Functions
+        function openSettings() {
+            document.getElementById('overlay').classList.add('open');
+            document.getElementById('settingsMenu').classList.add('open');
+        }
+
+        function closeAll() {
+            document.getElementById('overlay').classList.remove('open');
+            document.getElementById('settingsMenu').classList.remove('open');
+            document.getElementById('chatSelection').classList.remove('open');
+            
+            // Close all sub menus
+            document.querySelectorAll('.sub-menu').forEach(menu => {
+                menu.classList.remove('open');
+            });
+        }
+
+        function openSubMenu(menuName) {
+            // Hide main settings menu
+            document.getElementById('settingsMenu').classList.remove('open');
+            
+            // Show specific sub menu
+            document.getElementById(menuName + 'Menu').classList.add('open');
+        }
+
+        function backToSettings() {
+            // Hide all sub menus
+            document.querySelectorAll('.sub-menu').forEach(menu => {
+                menu.classList.remove('open');
+            });
+            
+            // Show main settings menu
+            document.getElementById('settingsMenu').classList.add('open');
+        }
+
+        // Chat Functions
+        function openChatSelection() {
+            document.getElementById('overlay').classList.add('open');
+            document.getElementById('chatSelection').classList.add('open');
+        }
+
+        function openChat(type) {
+            const chatScreen = document.getElementById('chatScreen');
+            const chatTitle = document.getElementById('chatTitle');
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Close chat selection
+            closeAll();
+            
+            chatTitle.textContent = type === 'game' ? 'Ойунсана чат' : 'Миний чат';
+            
+            if (type === 'game') {
+                chatMessages.innerHTML = `
+                    <div class="message received">
+                        Тоглоом эхлүүлэх үү? 🎮
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjgwIiBmaWxsPSIjOGI1Y2Y2Ii8+CiAgPHRleHQgeD0iMTAwIiB5PSIxMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfjq48L3RleHQ+Cjwvc3ZnPg==" alt="Тоглоом">
+                    </div>
+                    <div class="message sent">Тийм ээ, эхлүүлье!</div>
+                    <div class="message received">Ямар тоглоом дуртай вэ?</div>
+                `;
+            } else {
+                chatMessages.innerHTML = `
+                    <div class="message received">Сайн байна уу!</div>
+                    <div class="message sent">Сайн байна, та яаж байна?</div>
+                    <div class="message received">
+                        Маш сайн байна! Зураг илгээж үзэх үү?
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzEwYjk4MSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMTEwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn4yHIFppcmFnPC90ZXh0Pgo8L3N2Zz4=" alt="Жишээ зураг">
+                    </div>
+                `;
+            }
+            
+            chatScreen.classList.add('open');
+        }
+
+        function closeChat() {
+            document.getElementById('chatScreen').classList.remove('open');
+            removeImagePreview();
+        }
+
+        // Customization Functions
+        function changeColor(color, button) {
+            const appContainer = document.querySelector('.app-container');
+            const chatScreen = document.getElementById('chatScreen');
+            
+            appContainer.style.background = colorThemes[color];
+            chatScreen.style.background = colorThemes[color];
+            document.body.style.background = colorThemes[color];
+            
+            document.querySelectorAll('.color-option').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        function changeBackground(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const overlay = document.getElementById('backgroundOverlay');
+                    overlay.style.backgroundImage = `url(${e.target.result})`;
+                    overlay.style.opacity = '0.8';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function changeLogo(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const logoDisplay = document.getElementById('logoDisplay');
+                    logoDisplay.innerHTML = `<img src="${e.target.result}" alt="Лого">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Image Preview Functions
+        function previewImage(input) {
+            const preview = document.getElementById('imagePreview');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    selectedImage = e.target.result;
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" class="image-preview" alt="Зураг">
+                        <button onclick="removeImagePreview()" style="margin-top: 10px; padding: 10px 20px; background: rgba(255,255,255,0.5); border: none; border-radius: 15px; color: white; cursor: pointer; font-size: 16px;">Арилгах ✕</button>
+                    `;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removeImagePreview() {
+            selectedImage = null;
+            document.getElementById('imagePreview').innerHTML = '';
+            document.getElementById('imageUpload').value = '';
+        }
+
+        // Message Functions
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const messagesDiv = document.getElementById('chatMessages');
+            
+            if (input.value.trim() || selectedImage) {
+                const newMessage = document.createElement('div');
+                newMessage.className = 'message sent';
+                
+                let messageContent = '';
+                if (input.value.trim()) {
+                    messageContent += input.value;
+                }
+                if (selectedImage) {
+                    messageContent += `<img src="${selectedImage}" alt="Илгээсэн зураг">`;
+                }
+                
+                newMessage.innerHTML = messageContent;
+                messagesDiv.appendChild(newMessage);
+                
+                input.value = '';
+                removeImagePreview();
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                
+                // Auto reply with confirmation
+                setTimeout(() => {
+                    const replyMessage = document.createElement('div');
+                    replyMessage.className = 'message received';
+                    if (selectedImage) {
+                        replyMessage.textContent = 'Зураг хүлээн авлаа! 📸 Маш сайхан байна!';
+                    } else {
+                        replyMessage.textContent = 'Мессежийг хүлээн авлаа! 💬';
+                    }
+                    messagesDiv.appendChild(replyMessage);
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // Enter key support
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Close overlay when clicking outside
+        document.getElementById('overlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAll();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
